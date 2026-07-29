@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Setup | NovaBank</title>
+    <link rel="stylesheet" th:href="@{/open-account.css}">
+</head>
+<body>
+
+    <div class="setup-container">
+        <div class="setup-card">
+            <div class="header">
+                <h2>Nova<span>Bank</span></h2>
+                <p>Welcome, <span th:text="${user.fullName}">User</span>! Please complete your account setup.</p>
+            </div>
+
+            <form th:action="@{/generate-account}" method="post">
+                <input type="hidden" name="userId" th:value="${user.id}">
+                
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Father's Name</label>
+                        <input type="text" name="fatherName" placeholder="Full Name" required>
+                    </div>
+                    <div class="field">
+                        <label>Aadhaar Number</label>
+                        <input type="text" name="aadhaarNumber" pattern="\d{12}" placeholder="12-digit UID" required>
+                    </div>
+
+                    <div class="field">
+                        <label>PAN Number</label>
+                        <input type="text" name="panNumber" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" placeholder="ABCDE1234F" required>
+                    </div>
+                    <div class="field">
+                        <label>Account Type</label>
+                        <select name="accountType" required>
+                            <option value="Savings">Savings Account</option>
+                            <option value="Current">Current Account</option>
+                            <option value="Fixed Deposit">Fixed Deposit</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Annual Income</label>
+                        <select name="annualIncome" required>
+                            <option value="Under 2L">Under ₹2 Lakhs</option>
+                            <option value="2L - 5L">₹2 Lakhs - ₹5 Lakhs</option>
+                            <option value="Above 5L">Above ₹5 Lakhs</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Nominee Name</label>
+                        <input type="text" name="nomineeName" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Occupation</label>
+                        <select name="occupation" required>
+                            <option value="Student">Student</option>
+                            <option value="Salaried">Salaried</option>
+                            <option value="Business">Business</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label>Permanent Address</label>
+                        <textarea name="fullAddress" placeholder="Complete address with pincode" required></textarea>
+                    </div>
+                </div>
+
+                <div class="terms-box">
+                    <h3>Terms & Conditions</h3>
+                    <ul>
+                        <li>Zero-balance account with no monthly maintenance fees.</li>
+                        <li>Interest Rate: 4.5% per annum credited quarterly.</li>
+                        <li>Security: 256-bit encryption for all digital transactions.</li>
+                        <li>Transaction Limit: ₹1,00,000 daily digital limit.</li>
+                    </ul>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agree" onchange="toggleButton()">
+                    <label for="agree">I acknowledge and agree to NovaBank's Terms & Conditions.</label>
+                </div>
+
+                <button type="submit" id="generateBtn" disabled>Generate Account Number</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleButton() {
+            const checkbox = document.getElementById('agree');
+            const btn = document.getElementById('generateBtn');
+            btn.disabled = !checkbox.checked;
+        }
+    </script>
+</body>
+</html>

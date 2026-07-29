@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | NovaBank</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        /* Extra style slider aur error box ke liye */
+        .error-box { background: #ff7675; color: white; padding: 10px; border-radius: 8px; margin-bottom: 15px; text-align: center; font-size: 14px; }
+        .login-footer p { margin: 5px 0; }
+        .forgot-link { color: #6a11cb; font-size: 13px; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 8px; }
+        .forgot-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="35" height="35" viewBox="0 0 50 50" fill="none">
+                <circle cx="25" cy="25" r="23" stroke="white" stroke-width="4" />
+                <path d="M15 35V15L35 35V15" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Nova<span>Bank</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/login}" class="active">Login</a></li>
+            <li><a th:href="@{/register}">Register</a></li>
+            <li><a th:href="@{/contact}">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <div class="login-container">
+            <h2>Welcome Back</h2>
+
+            <!-- Error message section -->
+            <div th:if="${error}" class="error-box">
+                <span th:text="${error}"></span>
+            </div>
+
+            <!-- Success message after password reset -->
+            <div th:if="${param.success}" style="background: #2ecc71; color: white; padding: 10px; border-radius: 8px; margin-bottom: 15px; text-align: center; font-size: 14px;">
+                Password updated successfully!
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="role-box">
+                    <input type="radio" name="role" id="user" value="USER" checked onchange="updatePlaceholder()">
+                    <label for="user">User</label>
+
+                    <input type="radio" name="role" id="admin" value="ADMIN" onchange="updatePlaceholder()">
+                    <label for="admin">Admin</label>
+
+                    <div class="slider"></div>
+                </div>
+
+                <div class="login-input-group">
+                    <input type="text" name="username" id="login-field" placeholder="Email or Username" required>
+                </div>
+
+                <div class="login-input-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+
+                <button type="submit" class="btn-login-submit">Login</button>
+            </form>
+
+            <div class="login-footer">
+                <p>New Account? <a th:href="@{/register}">Register here</a></p>
+                <!-- Forgot Password Link Added Here -->
+                <p>
+                    <a th:href="@{/forgot-password}" class="forgot-link">Forgot Password?</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 NovaBank Digital Services. Secure. Simple. Smart.
+    </footer>
+
+    <script>
+        function updatePlaceholder() {
+            var isAdmin = document.getElementById('admin').checked;
+            var inputField = document.getElementById('login-field');
+            
+            if (isAdmin) {
+                inputField.placeholder = "Admin ID / name";
+            } else {
+                inputField.placeholder = "Email or Username";
+            }
+        }
+    </script>
+
+</body>
+</html>

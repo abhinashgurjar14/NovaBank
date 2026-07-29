@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction History | NovaBank</title>
+    <link rel="stylesheet" th:href="@{/dashboard.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .full-history-box { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-top: 20px; }
+        .filter-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .search-input { padding: 10px; border: 1px solid #ddd; border-radius: 8px; width: 300px; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <!-- Brand section same as dashboard -->
+            <div class="brand">
+                <svg width="35" height="35" viewBox="0 0 50 50" fill="none"><circle cx="25" cy="25" r="23" stroke="white" stroke-width="4"/><path d="M15 35V15L35 35V15" stroke="white" stroke-width="4"/></svg>
+                <h2>Nova<span>Bank</span></h2>
+            </div>
+            <nav>
+                <a th:href="@{/dashboard(userId=${user.id})}"><i class="fas fa-th-large"></i> Overview</a>
+                <a th:href="@{/transfer(userId=${user.id})}"><i class="fas fa-paper-plane"></i> Send Money</a>
+                <a th:href="@{/transactions(userId=${user.id})}" class="active"><i class="fas fa-receipt"></i> Transactions History</a>
+                <div class="nav-bottom">
+                    <a th:href="@{/settings(userId=${user.id})}"><i class="fas fa-cog"></i> Settings</a>
+                    <a th:href="@{/logout}" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="top-bar">
+                <div class="user-welcome">
+                    <h1>Transaction History</h1>
+                    <p>Track all your income and expenses.</p>
+                </div>
+            </header>
+
+            <div class="full-history-box">
+                <div class="filter-bar">
+                    <h3>All Transactions</h3>
+                    <input type="text" class="search-input" placeholder="Search transactions...">
+                </div>
+                
+                <table style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Entity / Description</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="txn : ${transactions}">
+                            <td th:text="${txn.entity}">Entity</td>
+                            <td th:text="${#temporals.format(txn.date, 'dd MMM yyyy, HH:mm')}">Date</td>
+                            <td><span style="color: #2ecc71;"><i class="fas fa-check-circle"></i> Completed</span></td>
+                            <td th:text="${txn.type}" th:class="${txn.type == 'Debit' ? 'debit' : 'credit'}">Type</td>
+                            <td th:text="${txn.type == 'Debit' ? '-₹' + txn.amount : '+₹' + txn.amount}" 
+                                th:style="${txn.type == 'Debit' ? 'color: #e74c3c; font-weight:bold;' : 'color: #2ecc71; font-weight:bold;'}">
+                                Amount
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(transactions)}">
+                            <td colspan="5" style="text-align: center; padding: 40px; color: #888;">
+                                <i class="fas fa-folder-open" style="font-size: 40px; display: block; margin-bottom: 10px;"></i>
+                                No transactions found for this account.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

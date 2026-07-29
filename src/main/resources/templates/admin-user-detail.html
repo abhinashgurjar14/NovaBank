@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank | User Details</title>
+    <link rel="stylesheet" th:href="@{/admin-style.css}">
+    <link rel="stylesheet" th:href="@{/user-detail.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar Section -->
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="35" height="35" viewBox="0 0 50 50" fill="none">
+                <circle cx="25" cy="25" r="23" stroke="white" stroke-width="4" />
+                <path d="M15 35V15L35 35V15" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Nova<span>Bank</span></span>
+        </div>
+        
+        <div class="nav-links">
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/manage-users}">Manage Users</a>
+            <div class="search-container">
+                <form th:action="@{/admin/user-profile}" method="get">
+                    <input type="text" name="accountNumber" placeholder="Search A/C..." required>
+                    <button type="submit">🔍</button>
+                </form>
+            </div>
+            <a th:href="@{/logout}" class="logout-link">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Alert Messages -->
+        <div th:if="${param.success}" class="alert-box success">Transaction processed successfully!</div>
+        <div th:if="${param.error == 'InsufficientBalance'}" class="alert-box error">Error: Insufficient balance!</div>
+        <div th:if="${param.error == 'UserNotFound'}" class="alert-box error">Error: User not found!</div>
+
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <h2 th:text="'Account Details: ' + ${user.fullName}">User Details</h2>
+            <span th:class="${user.blocked ? 'status-badge blocked' : 'status-badge active'}" 
+                  th:text="${user.blocked ? 'Blocked' : 'Active'}">Active</span>
+        </div>
+
+        <div class="grid-layout">
+            <!-- Personal Information Card -->
+            <div class="info-card">
+                <h3>Personal Information</h3>
+                <div class="info-group"><label>Username:</label> <span th:text="${user.username}"></span></div>
+                <div class="info-group"><label>Account No:</label> <span class="highlight" th:text="${user.accountNumber}"></span></div>
+                <div class="info-group"><label>Balance:</label> <span class="balance" th:text="'₹ ' + ${user.balance}"></span></div>
+                <hr>
+                <div class="info-group"><label>Father's Name:</label> <span th:text="${user.fatherName}"></span></div>
+                <div class="info-group"><label>Aadhaar No:</label> <span th:text="${user.aadhaarNumber}"></span></div>
+                <div class="info-group"><label>Address:</label> <span th:text="${user.fullAddress}"></span></div>
+            </div>
+
+            <!-- Bank Operations Card (Admin Only) -->
+            <div class="action-card">
+                <h3>Bank Operations</h3>
+                <form th:action="@{/admin/credit}" method="post" class="bank-form">
+                    <input type="hidden" name="accountNumber" th:value="${user.accountNumber}">
+                    <label>Credit Amount (₹)</label>
+                    <input type="number" name="amount" placeholder="Enter amount to add" required min="1">
+                    <button type="submit" class="btn-credit">Credit Money</button>
+                </form>
+
+                <form th:action="@{/admin/debit}" method="post" class="bank-form">
+                    <input type="hidden" name="accountNumber" th:value="${user.accountNumber}">
+                    <label>Debit Amount (₹)</label>
+                    <input type="number" name="amount" placeholder="Enter amount to withdraw" required min="1">
+                    <button type="submit" class="btn-debit">Debit Money</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Transaction History Section -->
+        <div class="history-section">
+            <h3>Recent Transaction History</h3>
+            <div class="history-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Loop runs only for each transaction in the list -->
+                        <tr th:each="trans : ${transactions}">
+                            <!-- FIXED: Changed 'timestamp' to 'date' to match Transaction.java -->
+                            <td th:text="${#temporals.format(trans.date, 'dd-MM-yyyy HH:mm')}">Date</td>
+                            <td th:text="${trans.entity}">Entity</td>
+                            <td>
+                                <span th:class="${trans.type == 'CREDIT' || trans.type == 'Credit' ? 'type-credit' : 'type-debit'}" 
+                                      th:text="${trans.type}">Type</span>
+                            </td>
+                            <td th:text="'₹ ' + ${trans.amount}" 
+                                th:style="${trans.type == 'DEBIT' || trans.type == 'Debit' ? 'color: #e74c3c;' : 'color: #2ecc71;'}">₹ 0</td>
+                        </tr>
+                        
+                        <!-- Empty History Message -->
+                        <tr th:if="${#lists.isEmpty(transactions)}">
+                            <td colspan="4" style="text-align: center; color: #888; padding: 20px;">
+                                No transactions found for this account.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

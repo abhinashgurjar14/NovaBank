@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank | Home</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+         <svg width="35" height="35" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="25" cy="25" r="23" stroke="white" stroke-width="4" />
+                <path d="M15 35V15L35 35V15" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>NovaBank</span>
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}" class="active">Home</a></li>
+            <li><a th:href="@{/login}">Login</a></li>
+            <li><a th:href="@{/register}">Register</a></li>
+            <li><a th:href="@{/contact}">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome to NovaBank</h1>
+        <p>Your trusted partner for all banking needs.</p>
+        <div class="btn-group">
+            <a th:href="@{/login}" class="btn btn-login">Login</a>
+            <a th:href="@{/register}" class="btn btn-signup">New Account</a>
+        </div>
+    </section>
+
+<footer>
+    &copy; 2026 NovaBank Digital Services. Secure. Simple. Smart.
+</footer>
+</body>
+</html>

@@ -1,0 +1,275 @@
+/* ================================================================
+   1. GLOBAL STYLES (Common for all pages)
+   ================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #71b7e6, #9b59b6);
+    color: white;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #fff;
+    color: #9b59b6;
+}
+
+/* Global Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+    color: white;
+    margin-top: auto;
+}
+
+/* ================================================================
+   2. HOME PAGE SPECIFIC (Hero Section)
+   ================================================================ */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.btn-group {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    padding: 12px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    transition: 0.3s;
+    border: 2px solid white;
+}
+
+.btn-login { background: white; color: #9b59b6; }
+.btn-login:hover { background: transparent; color: white; }
+.btn-signup { background: transparent; color: white; }
+.btn-signup:hover { background: white; color: #9b59b6; }
+
+/* ================================================================
+   3. SHARED LAYOUT FOR PAGES (Main Content)
+   ================================================================ */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px 50px; /* Navbar space */
+}
+
+/* ================================================================
+   4. CONTACT PAGE SPECIFIC
+   ================================================================ */
+.contact-container {
+    background: #fff;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    color: #333;
+}
+
+.contact-info {
+    background: #9b59b6;
+    color: white;
+    padding: 40px;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-info h2 { margin-bottom: 20px; font-size: 28px; }
+.contact-info p { margin-bottom: 25px; font-size: 15px; opacity: 0.9; }
+
+.info-item { display: flex; align-items: center; margin-bottom: 20px; }
+.info-item span { margin-left: 15px; font-size: 14px; }
+
+.contact-form-box {
+    padding: 40px;
+    width: 60%;
+    text-align: left;
+}
+
+.contact-form-box h2 { margin-bottom: 20px; color: #333; }
+
+/* Shared Inputs for Forms */
+.input-group, .login-input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group input, .input-group textarea, .login-input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.input-group textarea { height: 120px; resize: none; }
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: #9b59b6;
+    box-shadow: 0 0 5px rgba(155, 89, 182, 0.2);
+}
+
+/* ================================================================
+   5. REGISTER & LOGIN SPECIFIC (Containers)
+   ================================================================ */
+.container, .login-container {
+    background: #fff;
+    width: 100%;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    color: #333;
+}
+
+.container { max-width: 600px; }
+.login-container { max-width: 400px; text-align: center; }
+
+/* ⭐ Error Box Styling (Merged here) */
+.error-box {
+    background-color: #fce4e4;
+    border: 1px solid #fcc2c2;
+    color: #cc0000;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Role Box slider style (Login only) */
+.role-box {
+    display: flex;
+    background: #f2f2f2;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    position: relative;
+    padding: 5px;
+}
+.role-box input { display: none; }
+.role-box label { flex: 1; padding: 10px; cursor: pointer; z-index: 1; font-weight: 600; color: #555; transition: 0.3s; }
+.role-box .slider { position: absolute; height: 80%; width: 47%; background: #9b59b6; top: 10%; left: 2%; border-radius: 25px; transition: 0.4s; }
+#user:checked~.slider { left: 2%; }
+#admin:checked~.slider { left: 51%; }
+#user:checked~label[for="user"], #admin:checked~label[for="admin"] { color: #fff; }
+
+/* ================================================================
+   6. COMMON BUTTONS
+   ================================================================ */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #9b59b6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #8e44ad;
+    transform: translateY(-2px);
+}
+
+/* ================================================================
+   7. RESPONSIVE DESIGN
+   ================================================================ */
+@media (max-width: 768px) {
+    .contact-container { flex-direction: column; }
+    .contact-info, .contact-form-box { width: 100%; }
+    .form-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.2rem; }
+    .nav-links { display: none; } 
+}

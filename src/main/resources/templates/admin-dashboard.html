@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank | Admin Portal</title>
+    <link rel="stylesheet" th:href="@{/admin-style.css}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="35" height="35" viewBox="0 0 50 50" fill="none">
+                <circle cx="25" cy="25" r="23" stroke="white" stroke-width="4" />
+                <path d="M15 35V15L35 35V15" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Nova<span>Bank</span></span>
+        </div>
+        
+        <div class="nav-links">
+            <a th:href="@{/admin/dashboard}" class="btn-nav-active">Home</a>
+            <a th:href="@{/admin/manage-users}">Manage Users</a>
+            
+            <form th:action="@{/admin/user-profile}" method="get" class="search-form">
+                <input type="text" name="accountNumber" placeholder="Search A/C Number..." required>
+                <button type="submit">🔍</button>
+            </form>
+
+            <a th:href="@{/logout}" class="logout-link">Logout</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <p>Total Registered Users</p>
+                <h3 th:text="${totalUsers}">0</h3>
+            </div>
+            <div class="stat-card">
+                <p>Total Bank Balance</p>
+                <h3>₹ <span th:text="${#numbers.formatDecimal(totalBankBalance, 1, 2)}">0.00</span></h3>
+            </div>
+            <div class="stat-card">
+                <p>Total Transactions</p>
+                <h3 th:text="${totalTransactions}">0</h3>
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <div class="card">
+                <h2>💰 Credit Money</h2>
+                <form th:action="@{/admin/credit}" method="post">
+                    <div class="form-group">
+                        <label>Account Number</label>
+                        <input type="text" name="accountNumber" placeholder="e.g. NOVA10002345" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount (₹)</label>
+                        <input type="number" step="0.01" name="amount" placeholder="Enter amount to credit" required>
+                    </div>
+                    <button type="submit" class="action-btn credit-btn">Credit Now</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>💸 Debit Money</h2>
+                <form th:action="@{/admin/debit}" method="post">
+                    <div class="form-group">
+                        <label>Account Number</label>
+                        <input type="text" name="accountNumber" placeholder="e.g. NOVA10002345" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount (₹)</label>
+                        <input type="number" step="0.01" name="amount" placeholder="Enter amount to debit" required>
+                    </div>
+                    <button type="submit" class="action-btn debit-btn">Debit Now</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="footer">Your trusted partner for all banking needs. Admin Portal © 2026</p>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | NovaBank</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="35" height="35" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="25" cy="25" r="23" stroke="white" stroke-width="4" />
+                <path d="M15 35V15L35 35V15" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Nova<span>Bank</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/login}">Login</a></li>
+            <li><a th:href="@{/register}">Register</a></li>
+            <li><a th:href="@{/contact}" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Contact Info</h2>
+                <p>"Please send us a message; our team will get in touch with you within 24 hours."</p>
+
+                <div class="info-item">
+                    <strong>📍 Address:</strong>
+                    <span>123 Tech Park, Noida, India</span>
+                </div>
+                <div class="info-item">
+                    <strong>📞 Phone:</strong>
+                    <span>+91 98765 43210</span>
+                </div>
+                <div class="info-item">
+                    <strong>📧 Email:</strong>
+                    <span>support@novabank.com</span>
+                </div>
+            </div>
+
+            <div class="contact-form-box">
+                <h2>Get In Touch</h2>
+                <form th:action="@{/contact}" method="post">
+                    <div class="input-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" name="subject" placeholder="Subject" required>
+                    </div>
+                    <div class="input-group">
+                        <textarea name="message" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 NovaBank Digital Services. Secure. Simple. Smart.
+    </footer>
+
+</body>
+</html>

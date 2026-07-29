@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | NovaBank</title>
+    <link rel="stylesheet" th:href="@{/dashboard.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="brand">
+                <svg width="35" height="35" viewBox="0 0 50 50" fill="none">
+                    <circle cx="25" cy="25" r="23" stroke="white" stroke-width="4"/>
+                    <path d="M15 35V15L35 35V15" stroke="white" stroke-width="4"/>
+                </svg>
+                <h2>Nova<span>Bank</span></h2>
+            </div>
+            <nav>
+                <a th:href="@{/dashboard(userId=${user.id})}" class="active"><i class="fas fa-th-large"></i> Overview</a>
+                <a th:href="@{/transfer(userId=${user.id})}"><i class="fas fa-paper-plane"></i> Send Money</a>
+                <a th:href="@{/transactions(userId=${user.id})}"><i class="fas fa-receipt"></i> Transactions History</a>
+                
+                <div class="nav-bottom">
+                    <a th:href="@{/settings(userId=${user.id})}"><i class="fas fa-cog"></i> Settings</a>
+                    <a th:href="@{/logout}" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="top-bar">
+                <div class="user-welcome">
+                    <h1>Hello, <span th:text="${user.fullName}">User</span>!</h1>
+                    <p>Welcome back to your digital bank.</p>
+                </div>
+                <div class="profile-icon"><span th:text="${user.fullName.substring(0,1)}">U</span></div>
+            </header>
+
+            <div class="cards-container">
+                <div class="info-card balance-gradient">
+                    <div class="card-header"><span>Total Balance</span><i class="fas fa-wallet"></i></div>
+                    <h2 th:text="'₹ ' + ${user.balance}">₹ 0.0</h2>
+                    <p th:text="${user.accountType} + ' Account'"></p>
+                    <!-- ⭐ Added Account Number here -->
+                    <p style="font-size: 0.85rem; opacity: 0.9; margin-top: 5px;" th:text="'A/C: ' + ${user.accountNumber}">A/C: NOVA00000000</p>
+                </div>
+
+                <div class="virtual-card">
+                    <div class="card-chip"></div>
+                    <!-- ⭐ Also showing Account Number on Virtual Card for better look -->
+                    <div class="card-no" th:text="${user.accountNumber}">#### #### #### 4321</div>
+                    <div class="card-details">
+                        <div class="holder">CARD HOLDER<br><span th:text="${user.fullName}">USER</span></div>
+                        <div class="expiry">EXPIRES<br>12/29</div>
+                    </div>
+                    <div class="visa-logo">VISA</div>
+                </div>
+            </div>
+
+            <div class="middle-section">
+                <div class="transactions-box">
+                    <div class="section-head">
+                        <h3>Recent Transactions</h3>
+                        <a th:href="@{/transactions(userId=${user.id})}">View All</a>
+                    </div>
+                    <table>
+                        <thead><tr><th>Entity</th><th>Date</th><th>Type</th><th>Amount</th></tr></thead>
+                        <tbody>
+                            <tr th:each="txn : ${transactions}">
+                                <td th:text="${txn.entity}">Entity Name</td>
+                                <td th:text="${#temporals.format(txn.date, 'dd MMM yyyy')}">Date</td>
+                                <td th:text="${txn.type}" th:class="${txn.type == 'Debit' ? 'debit' : 'credit'}">Type</td>
+                                <td th:text="${txn.type == 'Debit' ? '-₹' + txn.amount : '+₹' + txn.amount}">Amount</td>
+                            </tr>
+                            
+                            <tr th:if="${#lists.isEmpty(transactions)}">
+                                <td colspan="4" style="text-align: center; color: #888;">No recent transactions found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="services-box">
+                    <h3>Quick Services</h3>
+                    <div class="services-grid">
+                        <div class="s-item"><i class="fas fa-mobile-alt"></i><span>Recharge</span></div>
+                        <div class="s-item"><i class="fas fa-lightbulb"></i><span>Electricity</span></div>
+                        <div class="s-item"><i class="fas fa-shield-alt"></i><span>Insurance</span></div>
+                        <div class="s-item"><i class="fas fa-gift"></i><span>Rewards</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <h3>Profile Overview</h3>
+                <div class="details-grid">
+                    <div class="detail-item"><label>Father's Name</label><p th:text="${user.fatherName}"></p></div>
+                    <div class="detail-item"><label>Email ID</label><p th:text="${user.email}"></p></div>
+                    <div class="detail-item"><label>Aadhaar No.</label><p th:text="${user.aadhaarNumber}"></p></div>
+                    <div class="detail-item"><label>Occupation</label><p th:text="${user.occupation}"></p></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

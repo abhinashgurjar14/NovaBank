@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank | Manage Users</title>
+    <link rel="stylesheet" th:href="@{/admin-style.css}">
+    <link rel="stylesheet" th:href="@{/manage-users.css}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="35" height="35" viewBox="0 0 50 50" fill="none">
+                <circle cx="25" cy="25" r="23" stroke="white" stroke-width="4" />
+                <path d="M15 35V15L35 35V15" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Nova<span>Bank</span></span>
+        </div>
+        
+        <div class="nav-links">
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/manage-users}" class="btn-nav-active">Manage Users</a>
+            
+            <div class="search-container">
+                <form th:action="@{/admin/user-profile}" method="get">
+                    <input type="text" name="accountNumber" placeholder="Search A/C..." required>
+                    <button type="submit">🔍</button>
+                </form>
+            </div>
+
+            <a th:href="@{/logout}" class="logout-link">Logout</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="table-card">
+            <div class="table-header">
+                <div>
+                    <h2>👥 Registered Users</h2>
+                    <p>List of all registered NovaBank users.</p>
+                </div>
+                <button class="add-user-btn" onclick="window.location.href='/register'">+ Add New User</button>
+            </div>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Username</th>
+                            <th>Account No.</th>
+                            <th>Balance</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${users}">
+                            <td th:text="${user.id}">1</td>
+                            <td class="user-name-cell" th:text="${user.fullName}">Name</td>
+                            <td th:text="${user.username}">Username</td>
+                            <td class="acc-no" th:text="${user.accountNumber ?: 'Not Generated'}">NOVA000</td>
+                            <td class="balance-cell" th:text="'₹ ' + ${user.balance ?: '0.0'}">₹ 0.0</td>
+                            <td>
+                                <span th:class="${user.role == 'ADMIN' ? 'role-badge admin' : 'role-badge user'}" 
+                                      th:text="${user.role}">USER</span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a th:if="${user.accountNumber != null}" 
+                                       th:href="@{/admin/user-profile(accountNumber=${user.accountNumber})}" 
+                                       class="view-btn">View</a>
+                                    
+                                    <span th:if="${user.accountNumber == null}" class="kyc-label">KYC Pending</span>
+
+                                    <form th:action="@{/admin/toggle-block}" method="post" style="display: inline;">
+                                        <input type="hidden" name="userId" th:value="${user.id}">
+                                        <button type="submit" 
+                                                th:class="${user.blocked ? 'unblock-btn' : 'block-btn'}"
+                                                th:text="${user.blocked ? 'Unblock' : 'Block'}">
+                                            Block
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <p class="footer">Admin Management Portal © 2026 | NovaBank Secure</p>
+
+</body>
+</html>
